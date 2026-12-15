@@ -112,11 +112,17 @@ int main()
         switch(choice)
         {
         case 1:
-        {
-            read_p();
-            active_record = 1;
-            printf("\nVehicle record saved! Choose option 2 to release and calculate charge.\n");
-            break;
+    if (active_record == 1)
+    {
+        printf("A vehicle is already parked! Release it first.\n");
+    }
+    else
+    {
+        read_p();
+        active_record = 1;
+        printf("\nVehicle record saved! Choose option 2 to release and calculate charge.\n");
+    }
+    break;
         }
         case 2:
             if (active_record == 0)
