@@ -27,11 +27,11 @@ void header_p(void)
 void menu_p(void)
 {
     printf("\nMAIN MENU\n\n");
-    printf("1.PARK A VEHICLE\n");
+    printf("1.Park a vehicle\n");
     printf("2.Release and charge\n");
     printf("3.Show free slots\n");
     printf("4.Search by plate\n");
-    printf("5.Days's earnings\n");
+    printf("5.Todays's earnings\n");
     printf("6.Save and load\n");
     printf("7.Exit\n\n");
 }
