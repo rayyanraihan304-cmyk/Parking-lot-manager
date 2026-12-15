@@ -152,7 +152,7 @@ int main()
         case 5:
 
             printf("\n=======================================\n");
-            printf("          DAY'S SUMMARY REPORT         \n");
+            printf("         TODAY'S SUMMARY REPORT        \n");
             printf("=======================================\n");
             printf("Total Records Entered : %d\n", record_count);
             printf("Running Total Earnings: %.2f Taka\n", running_total);
