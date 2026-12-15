@@ -105,7 +105,7 @@ int main()
         scanf(" %d", &choice);
         if (choice < 1 || choice > 7)
         {
-            printf("\nINVALID MENU CHOCIE! PLEASE SELECT A NUMBER BETWEEN (1-7):");
+            printf("\nINVALID MENU CHOCIE! PLEASE SELECT A NUMBER BETWEEN 1 and 7 \n:");
             continue;
         }
 
