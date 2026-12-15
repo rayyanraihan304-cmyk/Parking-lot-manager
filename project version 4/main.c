@@ -127,7 +127,7 @@ int main()
         printf("\nVehicle record saved! Choose option 2 to release and calculate charge.\n");
     }
     break;
-        }
+        
         case 2:
             if (active_record == 0)
             {
