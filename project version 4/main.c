@@ -65,7 +65,7 @@ void read_p(void)
     scanf("%d",&minout);
     while(minout < minin)
     {
-        printf("exit minute must be positve and greater than entry minutes. Enter again: ");
+        printf("exit minute must be positve and greater than or equal to entry minutes. Enter again: ");
         scanf(" %d", &minout);
     }
 
