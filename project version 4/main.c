@@ -1,4 +1,4 @@
-#include <stdio.h>
+⁶#include <stdio.h>
 #include <math.h>
 #define RATE_PER_HOUR 30
 
@@ -63,7 +63,7 @@ void read_p(void)
     }
     printf("Enter exit minute: ");
     scanf("%d",&minout);
-    while(minout<minin || minout<0)
+    while(minout < minin)
     {
         printf("exit minute must be positve and greater than entry minutes. Enter again: ");
         scanf(" %d", &minout);
