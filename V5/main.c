@@ -5,6 +5,8 @@
 #define MAX 100
 #define RATE_PER_HOUR 30
 
+
+//global varaibles
 int slotno[MAX];
 char plate[MAX][16];
 int vehicletype[MAX];
@@ -16,7 +18,7 @@ double charge[MAX];
 int n = 0;
 
 
-
+//prototypes
 void header_p(void);
 void menu_p(void);
 
@@ -42,4 +44,17 @@ int main()
 {
     printf("Hello world!\n");
     return 0;
+}
+
+//function definationss
+
+void calculate_charges(int i)
+{
+    int totalmins;
+
+    totalmins = minout[i] - minin[i];
+
+    billedhours[i] = (int)ceil(totalmins / 60.0);
+
+    charge[i] = billedhours[i] * RATE_PER_HOUR;
 }
