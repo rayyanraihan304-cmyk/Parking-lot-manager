@@ -184,13 +184,20 @@ void add_record(void)
         return;
     }
 
-    printf("Enter Vehicle Plate (DHAKA XYZ 1234): ");
+    int len;
 
+printf("Enter Vehicle Plate (DHAKA XYZ 1234): ");
 
-//fix that scanf with fgets ovi
+getchar();  // Remove leftover newline from previous scanf
 
+fgets(plate[n], sizeof(plate[n]), stdin);
 
-    scanf(" %15[^\n]", plate[n]);
+len = strlen(plate[n]);
+
+if (len > 0 && plate[n][len - 1] == '\n')
+{
+    plate[n][len - 1] = '\0';
+}
 
     printf("Enter Vehicle Type (1 for car, 2 for bike): ");
     scanf("%d", &vehicletype[n]);
