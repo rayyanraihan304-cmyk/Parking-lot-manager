@@ -43,7 +43,7 @@ void load_from_file(void);
 int main(void)
 {
     int choice, key, pos, found;
-    int start, matches;
+    int start, matches,len;
     char name[16];
 
     header_p();
@@ -79,40 +79,44 @@ int main(void)
             break;
 
         case 3:
-            int len;
+    printf("Enter part of plate number: ");
 
-printf("Enter part of plate number: ");
+    getchar();
+    fgets(name, sizeof(name), stdin);
 
-getchar();
+    len = strlen(name);
 
-fgets(name, sizeof(name), stdin);
+    if (len > 0 && name[len - 1] == '\n')
+    {
+        name[len - 1] = '\0';
+    }
 
-len = strlen(name);
+    if (strlen(name) == 0)
+    {
+        printf("Search text cannot be empty!\n");
+        break;
+    }
 
-if (len > 0 && name[len - 1] == '\n')
-{
-    name[len - 1] = '\0';
-}
-            start = 0;
-            matches = 0;
+    start = 0;
+    matches = 0;
 
-            while (start < n)
-            {
-                search_by_name(name, start, &pos, &found);
+    while (start < n)
+    {
+        search_by_name(name, start, &pos, &found);
 
-                if (!found)
-                    break;
-
-                display_record(pos);
-
-                matches++;
-                start = pos + 1;
-            }
-
-            if (matches == 0)
-                printf("No matching records found!\n");
-
+        if (!found)
             break;
+
+        display_record(pos);
+
+        matches++;
+        start = pos + 1;
+    }
+
+    if (matches == 0)
+        printf("No matching records found!\n");
+
+    break;
 
         case 4:
             update_record();
@@ -258,7 +262,7 @@ void search_by_id(int key, int *pos, int *found)
         {
             *pos = i;
             *found = 1;
-            return 0;
+            return;
         }
     }
 }
