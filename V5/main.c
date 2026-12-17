@@ -326,8 +326,7 @@ void update_record(void)
         return;
     }
 
-    slotno[pos] = newslot;
-
+    
 printf("Enter new plate number: ");
 
 getchar();
@@ -365,6 +364,7 @@ if (strlen(plate[pos]) == 0)
         printf("Invalid minutes. Enter entry and exit again: ");
         scanf("%d%d", &minin[pos], &minout[pos]);
     }
+slotno[pos] = newslot;
 
     calculate_charges(pos);
 
