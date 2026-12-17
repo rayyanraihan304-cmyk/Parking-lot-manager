@@ -241,7 +241,7 @@ void search_by_id(int key, int *pos, int *found)
         {
             *pos = i;
             *found = 1;
-            return;
+            return 0;
         }
     }
 }
