@@ -55,6 +55,20 @@ void header_p(void)
     printf("\t\t\t==================================");
 }
 
+void menu_p(void)
+{
+    printf("\nMAIN MENU\n\n");
+
+    printf("1. Add Vehicle\n");
+    printf("2. Search by Slot Number\n");
+    printf("3. Search by Part of Plate\n");
+    printf("4. Update Record\n");
+    printf("5. Delete Record\n");
+    printf("6. List All Records\n");
+    printf("7. Parking Report\n");
+    printf("8. Exit\n");
+}
+
 void add_record(void)
 {
     int pos, found;
