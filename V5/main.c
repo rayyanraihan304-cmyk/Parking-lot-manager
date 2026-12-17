@@ -79,9 +79,20 @@ int main(void)
             break;
 
         case 3:
-            printf("Enter part of plate number: ");
-            scanf(" %15[^\n]", name);
+            int len;
 
+printf("Enter part of plate number: ");
+
+getchar();
+
+fgets(name, sizeof(name), stdin);
+
+len = strlen(name);
+
+if (len > 0 && name[len - 1] == '\n')
+{
+    name[len - 1] = '\0';
+}
             start = 0;
             matches = 0;
 
