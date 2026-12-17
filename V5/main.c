@@ -77,7 +77,10 @@ void add_record(void)
 
     printf("Enter Vehicle Plate (DHAKA XYZ 1234): ");
 
+
 //fix that scanf with fgets ovi
+
+
     scanf(" %15[^\n]", plate[n]);
 
     printf("Enter Vehicle Type (1 for car, 2 for bike): ");
@@ -114,6 +117,25 @@ void add_record(void)
     printf("Vehicle record added successfully!\n");
 }
 
+//output using pointer function
+
+void search_by_id(int key, int *pos, int *found)
+{
+    int i;
+
+    *pos = -1;
+    *found = 0;
+
+    for (i = 0; i < n; i++)
+    {
+        if (slotno[i] == key)
+        {
+            *pos = i;
+            *found = 1;
+            return;
+        }
+    }
+}
 
 void calculate_charges(int i)
 {
