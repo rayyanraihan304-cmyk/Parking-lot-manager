@@ -137,6 +137,31 @@ void search_by_id(int key, int *pos, int *found)
     }
 }
 
+
+void search_by_name(char key[], int start, int *pos, int *found)
+{
+    int i;
+
+    *pos = -1;
+    *found = 0;
+
+    for (i = start; i < n; i++)
+    {
+
+//understand the strstr
+        if (strstr(plate[i], key) != NULL)
+        {
+            *pos = i;
+            *found = 1;
+            return;
+        }
+    }
+}
+
+
+
+
+
 void calculate_charges(int i)
 {
     int totalmins;
