@@ -517,10 +517,11 @@ void load_from_file(void)
 
     fp = fopen("parking.txt", "r");
 
-    if (fp == NULL){
-        printf("Cannot open file! :(\n");
-        return;
-    }
+    if (fp == NULL)
+{
+    n = 0;
+    return;
+}
         
 
     n = 0;
