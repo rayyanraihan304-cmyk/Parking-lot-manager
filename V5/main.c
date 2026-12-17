@@ -299,3 +299,30 @@ void calculate_charges(int i)
 
     charge[i] = billedhours[i] * RATE_PER_HOUR;
 }
+
+//file related stuffs
+
+void save_to_file(void)
+{
+    FILE *fp;
+    int i;
+
+    fp = fopen("parking.txt", "w");
+
+    if (fp == NULL)
+    {
+        printf("Cannot open file for saving!\n");
+        return;
+    }
+
+    for (i = 0; i < n; i++)
+    {
+        fprintf(fp, "%d|%s|%d|%d|%d\n",
+                slotno[i], plate[i], vehicletype[i],
+                minin[i], minout[i]);
+    }
+
+    fclose(fp);
+
+    printf("Data saved successfully!\n");
+}
