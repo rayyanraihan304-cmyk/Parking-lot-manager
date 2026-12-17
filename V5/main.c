@@ -174,7 +174,7 @@ void menu_p(void)
 
 void add_record(void)
 {
-    int pos, found;
+    int pos, found,len;
 
     if (n >= MAX)
     {
