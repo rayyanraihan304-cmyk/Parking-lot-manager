@@ -300,6 +300,38 @@ void calculate_charges(int i)
     charge[i] = billedhours[i] * RATE_PER_HOUR;
 }
 
+
+void report(void)
+{
+    int counts[2][3] = {0};
+    int i, category;
+
+    for (i = 0; i < n; i++)
+    {
+        if (billedhours[i] <= 1)
+            category = 0;
+        else if (billedhours[i] <= 3)
+            category = 1;
+        else
+            category = 2;
+
+        counts[vehicletype[i] - 1][category]++;
+    }
+
+    printf("\n========== PARKING REPORT ==========\n");
+
+    printf("%-12s %-12s %-12s %-12s\n",
+           "Vehicle", "1 Hour", "2-3 Hours", "4+ Hours");
+
+    printf("%-12s %-12d %-12d %-12d\n",
+           "Cars", counts[0][0], counts[0][1], counts[0][2]);
+
+    printf("%-12s %-12d %-12d %-12d\n",
+           "Bikes", counts[1][0], counts[1][1], counts[1][2]);
+
+    printf("====================================\n");
+}
+
 //file related stuffs
 
 void save_to_file(void)
