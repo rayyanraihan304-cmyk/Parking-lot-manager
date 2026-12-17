@@ -326,3 +326,53 @@ void save_to_file(void)
 
     printf("Data saved successfully!\n");
 }
+
+void load_from_file(void)
+{
+    FILE *fp;
+    int tempid, temptype, tempin, tempout;
+    int i, duplicate;
+    char tempplate[16];
+
+    fp = fopen("parking.txt", "r");
+
+    if (fp == NULL)
+        return;
+
+    n = 0;
+
+    while (n < MAX &&
+           fscanf(fp, "%d|%15[^|]|%d|%d|%d",
+                  &tempid, tempplate, &temptype,
+                  &tempin, &tempout) == 5)
+    {
+        duplicate = 0;
+
+        for (i = 0; i < n; i++)
+        {
+            if (slotno[i] == tempid)
+            {
+                duplicate = 1;
+                break;
+            }
+        }
+
+        if (tempid > 0 &&
+            (temptype == 1 || temptype == 2) &&
+            tempin >= 0 && tempout >= tempin &&
+            !duplicate)
+        {
+            slotno[n] = tempid;
+            strcpy(plate[n], tempplate);
+            vehicletype[n] = temptype;
+            minin[n] = tempin;
+            minout[n] = tempout;
+
+            calculate_charges(n);
+
+            n++;
+        }
+    }
+
+    fclose(fp);
+}
