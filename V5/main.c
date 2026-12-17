@@ -164,7 +164,7 @@ void add_record(void)
     if (n >= MAX)
     {
         printf("Parking record limit reached!\n");
-        return;
+        return 1;
     }
 
     printf("Enter Slot Number: ");
