@@ -144,7 +144,7 @@ void search_by_name(char key[], int start, int *pos, int *found)
 
     *pos = -1;
     *found = 0;
-
+//explain the start
     for (i = start; i < n; i++)
     {
 
