@@ -296,7 +296,7 @@ void search_by_name(char key[], int start, int *pos, int *found)
 void update_record(void)
 {
     int key, pos, found;
-    int newslot, otherpos, otherfound;
+    int newslot, otherpos, otherfound,len;
 
     printf("Enter slot number to update: ");
     scanf("%d", &key);
@@ -327,8 +327,6 @@ void update_record(void)
     }
 
     slotno[pos] = newslot;
-
-    int len;
 
 printf("Enter new plate number: ");
 
