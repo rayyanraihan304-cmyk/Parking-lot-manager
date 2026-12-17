@@ -40,9 +40,97 @@ void load_from_file(void);
 
 
 
-int main()
+int main(void)
 {
-    printf("Hello world!\n");
+    int choice, key, pos, found;
+    int start, matches;
+    char name[16];
+
+    header_p();
+
+    load_from_file();
+
+    printf("\nLoaded %d record(s).\n", n);
+
+    do
+    {
+        menu_p();
+
+        printf("\nEnter your choice (1-8): ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+        case 1:
+            add_record();
+            break;
+
+        case 2:
+            printf("Enter slot number: ");
+            scanf("%d", &key);
+
+            search_by_id(key, &pos, &found);
+
+            if (found)
+                display_record(pos);
+            else
+                printf("Record not found!\n");
+
+            break;
+
+        case 3:
+            printf("Enter part of plate number: ");
+            scanf(" %15[^\n]", name);
+
+            start = 0;
+            matches = 0;
+
+            while (start < n)
+            {
+                search_by_name(name, start, &pos, &found);
+
+                if (!found)
+                    break;
+
+                display_record(pos);
+
+                matches++;
+                start = pos + 1;
+            }
+
+            if (matches == 0)
+                printf("No matching records found!\n");
+
+            break;
+
+        case 4:
+            update_record();
+            break;
+
+        case 5:
+            delete_record();
+            break;
+
+        case 6:
+            list_records();
+            break;
+
+        case 7:
+            report();
+            break;
+
+        case 8:
+            save_to_file();
+            printf("Exiting Parking Lot Manager. \n Goodbye!:D\n");
+            break;
+
+        default:
+            printf("Invalid menu choice!\n Please pick between 1 and 8");
+        }
+
+    }
+    while (choice != 8);
+
     return 0;
 }
 
