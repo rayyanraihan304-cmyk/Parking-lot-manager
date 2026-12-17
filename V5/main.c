@@ -48,6 +48,13 @@ int main()
 
 //function definationss
 
+void header_p(void)
+{
+    printf("\t\t\t==================================");
+    printf("\n\t\t\t\tPARKING LOT MANAGER\n");
+    printf("\t\t\t==================================");
+}
+
 void add_record(void)
 {
     int pos, found;
