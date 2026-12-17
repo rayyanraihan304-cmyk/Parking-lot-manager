@@ -199,7 +199,6 @@ void add_record(void)
         return;
     }
 
-    int len;
 
 printf("Enter Vehicle Plate (DHAKA XYZ 1234): ");
 
