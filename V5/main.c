@@ -200,9 +200,9 @@ void add_record(void)
     }
 
 
-printf("Enter Vehicle Plate (DHAKA XYZ 1234): ");
+  printf("Enter Vehicle Plate (DHAKA XYZ 1234): ");
 
-getchar();  
+getchar();
 fgets(plate[n], sizeof(plate[n]), stdin);
 
 len = strlen(plate[n]);
@@ -210,6 +210,12 @@ len = strlen(plate[n]);
 if (len > 0 && plate[n][len - 1] == '\n')
 {
     plate[n][len - 1] = '\0';
+}
+
+if (strlen(plate[n]) == 0)
+{
+    printf("Plate number cannot be empty!\n");
+    return;
 }
 
     printf("Enter Vehicle Type (1 for car, 2 for bike): ");
