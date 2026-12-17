@@ -331,7 +331,6 @@ void update_record(void)
 printf("Enter new plate number: ");
 
 getchar();
-
 fgets(plate[pos], sizeof(plate[pos]), stdin);
 
 len = strlen(plate[pos]);
@@ -339,6 +338,12 @@ len = strlen(plate[pos]);
 if (len > 0 && plate[pos][len - 1] == '\n')
 {
     plate[pos][len - 1] = '\0';
+}
+
+if (strlen(plate[pos]) == 0)
+{
+    printf("Plate number cannot be empty!\n");
+    return;
 }
     printf("Enter vehicle type (1 car, 2 bike): ");
     scanf("%d", &vehicletype[pos]);
