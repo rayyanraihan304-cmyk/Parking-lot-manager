@@ -158,6 +158,21 @@ void search_by_name(char key[], int start, int *pos, int *found)
     }
 }
 
+void list_records(void)
+{
+    int i;
+
+    if (n == 0)
+    {
+        printf("No records available!\n");
+        return;
+    }
+
+    for (i = 0; i < n; i++)
+    {
+        display_record(i);
+    }
+}
 
 void display_record(int i)
 {
