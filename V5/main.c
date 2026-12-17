@@ -223,6 +223,37 @@ void update_record(void)
 }
 
 
+void delete_record(void)
+{
+    int key, pos, found, i;
+
+    printf("Enter slot number to delete: ");
+    scanf("%d", &key);
+
+    search_by_id(key, &pos, &found);
+
+    if (!found)
+    {
+        printf("Record not found!\n");
+        return;
+    }
+
+    for (i = pos; i < n - 1; i++)
+    {
+        slotno[i] = slotno[i + 1];
+        strcpy(plate[i], plate[i + 1]);
+        vehicletype[i] = vehicletype[i + 1];
+        minin[i] = minin[i + 1];
+        minout[i] = minout[i + 1];
+        billedhours[i] = billedhours[i + 1];
+        charge[i] = charge[i + 1];
+    }
+
+    n--;
+
+    printf("Record deleted successfully!\n");
+}
+
 void list_records(void)
 {
     int i;
@@ -256,36 +287,7 @@ void display_record(int i)
     printf("--------------------------------------------------\n");
 }
 
-void delete_record(void)
-{
-    int key, pos, found, i;
 
-    printf("Enter slot number to delete: ");
-    scanf("%d", &key);
-
-    search_by_id(key, &pos, &found);
-
-    if (!found)
-    {
-        printf("Record not found!\n");
-        return;
-    }
-
-    for (i = pos; i < n - 1; i++)
-    {
-        slotno[i] = slotno[i + 1];
-        strcpy(plate[i], plate[i + 1]);
-        vehicletype[i] = vehicletype[i + 1];
-        minin[i] = minin[i + 1];
-        minout[i] = minout[i + 1];
-        billedhours[i] = billedhours[i + 1];
-        charge[i] = charge[i + 1];
-    }
-
-    n--;
-
-    printf("Record deleted successfully!\n");
-}
 
 void calculate_charges(int i)
 {
