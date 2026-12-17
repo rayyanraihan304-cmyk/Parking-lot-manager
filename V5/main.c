@@ -158,6 +158,71 @@ void search_by_name(char key[], int start, int *pos, int *found)
     }
 }
 
+void update_record(void)
+{
+    int key, pos, found;
+    int newslot, otherpos, otherfound;
+
+    printf("Enter slot number to update: ");
+    scanf("%d", &key);
+
+    search_by_id(key, &pos, &found);
+
+    if (!found)
+    {
+        printf("Record not found!\n");
+        return;
+    }
+
+    printf("Enter new slot number: ");
+    scanf("%d", &newslot);
+
+    while (newslot <= 0)
+    {
+        printf("Enter a positive slot number: ");
+        scanf("%d", &newslot);
+    }
+
+    search_by_id(newslot, &otherpos, &otherfound);
+
+    if (otherfound && otherpos != pos)
+    {
+        printf("That slot number is already in use!\n");
+        return;
+    }
+
+    slotno[pos] = newslot;
+
+    printf("Enter new plate number: ");
+    scanf(" %15[^\n]", plate[pos]);
+
+    printf("Enter vehicle type (1 car, 2 bike): ");
+    scanf("%d", &vehicletype[pos]);
+
+    while (vehicletype[pos] != 1 && vehicletype[pos] != 2)
+    {
+        printf("Enter 1 or 2: ");
+        scanf("%d", &vehicletype[pos]);
+    }
+
+    printf("Enter new entry minute: ");
+    scanf("%d", &minin[pos]);
+
+    printf("Enter new exit minute: ");
+    scanf("%d", &minout[pos]);
+
+    while (minin[pos] < 0 || minout[pos] < minin[pos])
+    {
+        printf("Invalid minutes. Enter entry and exit again: ");
+        scanf("%d%d", &minin[pos], &minout[pos]);
+    }
+
+    calculate_charges(pos);
+
+    printf("Record updated successfully!\n");
+}
+
+
 void list_records(void)
 {
     int i;
