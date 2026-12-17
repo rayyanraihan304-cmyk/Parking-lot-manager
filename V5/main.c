@@ -76,6 +76,8 @@ void add_record(void)
     }
 
     printf("Enter Vehicle Plate (DHAKA XYZ 1234): ");
+
+//fix that scanf with fgets ovi
     scanf(" %15[^\n]", plate[n]);
 
     printf("Enter Vehicle Type (1 for car, 2 for bike): ");
