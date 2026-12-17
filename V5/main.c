@@ -48,6 +48,71 @@ int main()
 
 //function definationss
 
+void add_record(void)
+{
+    int pos, found;
+
+    if (n >= MAX)
+    {
+        printf("Parking record limit reached!\n");
+        return;
+    }
+
+    printf("Enter Slot Number: ");
+    scanf("%d", &slotno[n]);
+
+    while (slotno[n] <= 0)
+    {
+        printf("Enter a positive slot number: ");
+        scanf("%d", &slotno[n]);
+    }
+
+    search_by_id(slotno[n], &pos, &found);
+
+    if (found)
+    {
+        printf("This slot number already exists!\n");
+        return;
+    }
+
+    printf("Enter Vehicle Plate (DHAKA XYZ 1234): ");
+    scanf(" %15[^\n]", plate[n]);
+
+    printf("Enter Vehicle Type (1 for car, 2 for bike): ");
+    scanf("%d", &vehicletype[n]);
+
+    while (vehicletype[n] != 1 && vehicletype[n] != 2)
+    {
+        printf("Enter 1 for car or 2 for bike: ");
+        scanf("%d", &vehicletype[n]);
+    }
+
+    printf("Enter Entry Minute: ");
+    scanf("%d", &minin[n]);
+
+    while (minin[n] < 0)
+    {
+        printf("Enter a non-negative minute: ");
+        scanf("%d", &minin[n]);
+    }
+
+    printf("Enter Exit Minute: ");
+    scanf("%d", &minout[n]);
+
+    while (minout[n] < minin[n])
+    {
+        printf("Exit minute cannot be less than entry minute: ");
+        scanf("%d", &minout[n]);
+    }
+
+    calculate_charges(n);
+
+    n++;
+
+    printf("Vehicle record added successfully!\n");
+}
+
+
 void calculate_charges(int i)
 {
     int totalmins;
