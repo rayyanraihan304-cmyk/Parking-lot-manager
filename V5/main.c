@@ -159,7 +159,22 @@ void search_by_name(char key[], int start, int *pos, int *found)
 }
 
 
+void display_record(int i)
+{
+    printf("\n--------------------------------------------------\n");
 
+    printf("%-12s %-18s %-10s %-12s %-12s\n",
+           "Slot No.", "Plate Number", "Type", "Min In", "Min Out");
+
+    printf("%-12d %-18s %-10d %-12d %-12d\n",
+           slotno[i], plate[i], vehicletype[i],
+           minin[i], minout[i]);
+
+    printf("Billed Hours: %d\n", billedhours[i]);
+    printf("Charge: %.2f Taka\n", charge[i]);
+
+    printf("--------------------------------------------------\n");
+}
 
 
 void calculate_charges(int i)
