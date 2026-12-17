@@ -480,7 +480,7 @@ void save_to_file(void)
 
     if (fp == NULL)
     {
-        printf("Cannot open file for saving!\n");
+        printf("Cannot open file for saving! :(\n");
         return;
     }
 
@@ -505,8 +505,11 @@ void load_from_file(void)
 
     fp = fopen("parking.txt", "r");
 
-    if (fp == NULL)
+    if (fp == NULL){
+        printf("Cannot open file! :(\n");
         return;
+    }
+        
 
     n = 0;
 
