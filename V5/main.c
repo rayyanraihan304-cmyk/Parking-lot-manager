@@ -188,8 +188,7 @@ void add_record(void)
 
 printf("Enter Vehicle Plate (DHAKA XYZ 1234): ");
 
-getchar();  // Remove leftover newline from previous scanf
-
+getchar();  
 fgets(plate[n], sizeof(plate[n]), stdin);
 
 len = strlen(plate[n]);
@@ -309,9 +308,20 @@ void update_record(void)
 
     slotno[pos] = newslot;
 
-    printf("Enter new plate number: ");
-    scanf(" %15[^\n]", plate[pos]);
+    int len;
 
+printf("Enter new plate number: ");
+
+getchar();
+
+fgets(plate[pos], sizeof(plate[pos]), stdin);
+
+len = strlen(plate[pos]);
+
+if (len > 0 && plate[pos][len - 1] == '\n')
+{
+    plate[pos][len - 1] = '\0';
+}
     printf("Enter vehicle type (1 car, 2 bike): ");
     scanf("%d", &vehicletype[pos]);
 
