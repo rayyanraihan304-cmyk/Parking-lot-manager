@@ -558,7 +558,7 @@ void load_from_file(void)
         if (read_result != 5)
         {
             if (read_result == EOF)
-                break; /* normal end of file */
+                break; 
 
             printf("Warning: Invalid/NULL/tampered data found in file! Skipping bad line.\n");
             bad_lines++;
