@@ -525,7 +525,6 @@ void todays_earnings(void)
     printf("\n========== TODAY'S EARNINGS ==========\n");
     printf("Vehicles Recorded : %d\n", n);
     printf("Total Earnings    : %.2f Taka\n", total);
-    printf("Note: Date filtering is not available in this version.\n");
     printf("======================================\n");
 }
 
