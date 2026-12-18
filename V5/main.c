@@ -534,24 +534,47 @@ void load_from_file(void)
     FILE *fp;
     int tempid, temptype, tempin, tempout;
     int i, duplicate;
+    int read_result, bad_lines = 0;
     char tempplate[16];
+    char junk[100];
 
     fp = fopen("parking.txt", "r");
 
     if (fp == NULL)
-{
-    n = 0;
-    return;
-}
-
-
-    n = 0;
-
-    while (n < MAX &&
-           fscanf(fp, "%d|%15[^|]|%d|%d|%d",
-                  &tempid, tempplate, &temptype,
-                  &tempin, &tempout) == 5)
     {
+        printf("File pointer is NULL (no parking.txt found). Starting with 0 records.\n");
+        n = 0;
+        return;
+    }
+
+    n = 0;
+
+    while (n < MAX)
+    {
+        read_result = fscanf(fp, "%d|%15[^|]|%d|%d|%d",
+                             &tempid, tempplate, &temptype,
+                             &tempin, &tempout);
+
+        if (read_result != 5)
+        {
+            if (read_result == EOF)
+                break; /* normal end of file */
+
+            printf("Warning: Invalid/NULL/tampered data found in file! Skipping bad line.\n");
+            bad_lines++;
+
+            /* consume rest of the bad line so loop doesn't get stuck */
+            if (fgets(junk, sizeof(junk), fp) == NULL)
+                break;
+
+            if (bad_lines >= 10)
+            {
+                printf("Too many corrupted lines. Stopping file load.\n");
+                break;
+            }
+            continue;
+        }
+
         duplicate = 0;
 
         for (i = 0; i < n; i++)
@@ -575,8 +598,11 @@ void load_from_file(void)
             minout[n] = tempout;
 
             calculate_charges(n);
-
             n++;
+        }
+        else
+        {
+            printf("Warning: Invalid/NULL/duplicate record in file skipped.\n");
         }
     }
 
