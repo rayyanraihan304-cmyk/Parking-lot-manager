@@ -76,7 +76,7 @@ int main(void)
                 printf("Record not found!\n");
 
             break;
-
+//rayan,dont fix it~ovi
         case 3:
     printf("Enter part of plate number: ");
 
