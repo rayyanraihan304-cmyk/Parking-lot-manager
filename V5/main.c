@@ -563,7 +563,7 @@ void load_from_file(void)
             printf("Warning: Invalid/NULL/tampered data found in file! Skipping bad line.\n");
             bad_lines++;
 
-            /* consume rest of the bad line so loop doesn't get stuck */
+            
             if (fgets(junk, sizeof(junk), fp) == NULL)
                 break;
 
