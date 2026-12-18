@@ -5,7 +5,6 @@
 #define MAX 100
 #define RATE_PER_HOUR 30
 
-
 //global varaibles
 int slotno[MAX];
 char plate[MAX][16];
@@ -21,7 +20,7 @@ int n = 0;
 //prototypes
 void header_p(void);
 void menu_p(void);
-
+void todays_earnings(void);
 void add_record(void);
 void search_by_id(int key, int *pos, int *found);
 void search_by_name(char key[], int start, int *pos, int *found);
@@ -56,7 +55,7 @@ int main(void)
     {
         menu_p();
 
-        printf("\nEnter your choice (1-8): ");
+        printf("\nEnter your choice (1-9): ");
         scanf("%d", &choice);
 
         switch (choice)
@@ -135,16 +134,20 @@ int main(void)
             break;
 
         case 8:
+            todays_earnings();
+            break;
+
+        case 9:
             save_to_file();
             printf("Exiting Parking Lot Manager. \n Goodbye!:D\n");
             break;
 
         default:
-            printf("Invalid menu choice!\n Please pick between 1 and 8");
+            printf("Invalid menu choice!\n Please pick between 1 and 9\n");
         }
 
     }
-    while (choice != 8);
+    while (choice != 9);
 
     return 0;
 }
@@ -153,9 +156,9 @@ int main(void)
 
 void header_p(void)
 {
-    printf("\t\t\t==================================");
-    printf("\n\t\t\t\tPARKING LOT MANAGER\n");
-    printf("\t\t\t==================================");
+    printf("\n\t\t\t==================================\n");
+    printf("\t\t\t       PARKING LOT MANAGER\n");
+    printf("\t\t\t==================================\n");
 }
 
 void menu_p(void)
@@ -169,7 +172,8 @@ void menu_p(void)
     printf("5. Delete Record\n");
     printf("6. List All Records\n");
     printf("7. Parking Report\n");
-    printf("8. Exit\n");
+    printf("8. Today's Earnings\n");
+    printf("9. Exit\n");
 }
 
 void add_record(void)
@@ -326,7 +330,7 @@ void update_record(void)
         return;
     }
 
-    
+
 printf("Enter new plate number: ");
 
 getchar();
@@ -508,6 +512,24 @@ void save_to_file(void)
     printf("Data saved successfully!\n");
 }
 
+void todays_earnings(void)
+{
+    int i;
+    double total = 0.0;
+
+    for (i = 0; i < n; i++)
+    {
+        total += charge[i];
+    }
+
+    printf("\n========== TODAY'S EARNINGS ==========\n");
+    printf("Vehicles Recorded : %d\n", n);
+    printf("Total Earnings    : %.2f Taka\n", total);
+    printf("Note: Date filtering is not available in this version.\n");
+    printf("======================================\n");
+}
+
+
 void load_from_file(void)
 {
     FILE *fp;
@@ -522,7 +544,7 @@ void load_from_file(void)
     n = 0;
     return;
 }
-        
+
 
     n = 0;
 
