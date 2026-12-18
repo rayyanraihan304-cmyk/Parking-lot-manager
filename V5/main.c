@@ -218,7 +218,7 @@ if (len > 0 && plate[n][len - 1] == '\n')
 
 if (strlen(plate[n]) == 0)
 {
-    printf("Plate number cannot be empty!\n");
+    printf("Plate number cannot be empty!Try to add a record again\n");
     return;
 }
 
@@ -245,7 +245,7 @@ if (strlen(plate[n]) == 0)
 
     while (minout[n] < minin[n])
     {
-        printf("Exit minute cannot be less than entry minute: ");
+        printf("Exit minute cannot be less than entry minute.Try again: ");
         scanf("%d", &minout[n]);
     }
 
