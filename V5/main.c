@@ -4,7 +4,7 @@
 
 #define MAX 100
 #define RATE_PER_HOUR 30
-
+//version5
 //global varaibles
 int slotno[MAX];
 char plate[MAX][16];
