@@ -1,13 +1,14 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <ctype.h>
 
-#define MAX 100
+#define MAX 1000
 #define MAX_SLOTS 20
 #define CAR_RATE 30
 #define BIKE_RATE 15
 #define OVERNIGHT_CAP 200
-#define FILE_NAME "records.dat"
+#define FILE_NAME "records.txt"
 
 struct Date {
     int day, month, year;
@@ -37,7 +38,9 @@ struct Record calculate_charges(struct Record r);
 int binary_search(int key, int low, int high);
 void search_by_id(int key, int *pos, int *found);
 int find_parked(int slot);
+int choose_record(int slot);
 int first_free_slot(int start);
+void make_upper(char text[]);
 void search_by_name(char key[], int start, int *pos, int *found);
 void insert_sorted(struct Record r);
 void remove_at(int pos);
@@ -161,12 +164,25 @@ void read_plate(char plate[], int size)
 struct Date input_date(void)
 {
     struct Date d;
+    int days[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    int limit;
 
-    d.day = read_int("Day (1-31): ", 1, 31);
-    d.month = read_int("Month (1-12): ", 1, 12);
-    d.year = read_int("Year (2000-2100): ", 2000, 2100);
+    while (1)
+    {
+        d.day = read_int("Day (1-31): ", 1, 31);
+        d.month = read_int("Month (1-12): ", 1, 12);
+        d.year = read_int("Year (2000-2100): ", 2000, 2100);
 
-    return d;
+        limit = days[d.month - 1];
+
+        if (d.month == 2 && d.year % 4 == 0 && d.year != 2100)
+            limit = 29;
+
+        if (d.day <= limit)
+            return d;
+
+        printf("That date does not exist, try again.\n");
+    }
 }
 
 struct Record calculate_charges(struct Record r)
@@ -248,16 +264,31 @@ int first_free_slot(int start)
     return first_free_slot(start + 1);
 }
 
+void make_upper(char text[])
+{
+    int i;
+
+    for (i = 0; text[i] != '\0'; i++)
+        text[i] = toupper((unsigned char)text[i]);
+}
+
 void search_by_name(char key[], int start, int *pos, int *found)
 {
     int i;
+    char word[16], plate[16];
 
     *pos = -1;
     *found = 0;
 
+    strcpy(word, key);
+    make_upper(word);
+
     for (i = start; i < n; i++)
     {
-        if (strstr(records[i].plate, key) != NULL)
+        strcpy(plate, records[i].plate);
+        make_upper(plate);
+
+        if (strstr(plate, word) != NULL)
         {
             *pos = i;
             *found = 1;
@@ -423,32 +454,65 @@ void save_and_load(void)
 {
     if (read_int("1. Save\n2. Load\nEnter choice: ", 1, 2) == 1)
         save_to_file();
-    else
+    else if (read_int("Unsaved changes will be lost. Load? (1 yes, 2 no): ", 1, 2) == 1)
         load_from_file();
+}
+
+int choose_record(int slot)
+{
+    int pos, found, first, i, count = 0;
+
+    search_by_id(slot, &pos, &found);
+
+    if (!found)
+        return -1;
+
+    first = pos;
+
+    while (first > 0 && records[first - 1].slotno == slot)
+        first--;
+
+    for (i = first; i < n && records[i].slotno == slot; i++)
+    {
+        count++;
+        printf("\nRecord %d", count);
+        display_record(records[i]);
+    }
+
+    if (count == 1)
+        return first;
+
+    return first + read_int("Choose record number: ", 1, count) - 1;
 }
 
 void search_slot(void)
 {
-    int key, pos, found;
+    int key, i, matches = 0;
 
     key = read_int("Enter slot number: ", 1, MAX_SLOTS);
-    search_by_id(key, &pos, &found);
 
-    if (found)
-        display_record(records[pos]);
-    else
+    for (i = 0; i < n; i++)
+    {
+        if (records[i].slotno == key)
+        {
+            display_record(records[i]);
+            matches++;
+        }
+    }
+
+    if (matches == 0)
         printf("Record not found!\n");
 }
 
 void update_record(void)
 {
-    int key, newslot, pos, found;
+    int key, newslot, pos;
     struct Record r;
 
     key = read_int("Enter slot number to update: ", 1, MAX_SLOTS);
-    search_by_id(key, &pos, &found);
+    pos = choose_record(key);
 
-    if (!found)
+    if (pos == -1)
     {
         printf("Record not found!\n");
         return;
@@ -483,12 +547,12 @@ void update_record(void)
 
 void delete_record(void)
 {
-    int key, pos, found;
+    int key, pos;
 
     key = read_int("Enter slot number to delete: ", 1, MAX_SLOTS);
-    search_by_id(key, &pos, &found);
+    pos = choose_record(key);
 
-    if (!found)
+    if (pos == -1)
     {
         printf("Record not found!\n");
         return;
@@ -564,8 +628,8 @@ void report(void)
 
 void save_to_file(void)
 {
-    FILE *fp = fopen(FILE_NAME, "wb");
-    size_t written;
+    FILE *fp = fopen(FILE_NAME, "w");
+    int i;
 
     if (fp == NULL)
     {
@@ -573,9 +637,16 @@ void save_to_file(void)
         return;
     }
 
-    written = fwrite(records, sizeof(struct Record), n, fp);
+    for (i = 0; i < n; i++)
+    {
+        fprintf(fp, "%d|%s|%d|%d|%d|%d|%.2f|%d|%d|%d|%d\n",
+                records[i].slotno, records[i].plate, records[i].vehicletype,
+                records[i].minin, records[i].minout, records[i].billedhours,
+                records[i].charge, records[i].parked,
+                records[i].date.day, records[i].date.month, records[i].date.year);
+    }
 
-    if (fclose(fp) != 0 || written != (size_t)n)
+    if (fclose(fp) != 0)
         printf("Error while saving!\n");
     else
         printf("Data saved successfully!\n");
@@ -583,8 +654,10 @@ void save_to_file(void)
 
 void load_from_file(void)
 {
-    FILE *fp = fopen(FILE_NAME, "rb");
+    FILE *fp = fopen(FILE_NAME, "r");
     struct Record r;
+    char line[200];
+    int fields;
 
     if (fp == NULL)
     {
@@ -594,11 +667,16 @@ void load_from_file(void)
 
     n = 0;
 
-    while (n < MAX && fread(&r, sizeof(struct Record), 1, fp) == 1)
+    while (n < MAX && fgets(line, sizeof(line), fp) != NULL)
     {
-        r.plate[sizeof(r.plate) - 1] = '\0';
+        fields = sscanf(line, "%d|%15[^|]|%d|%d|%d|%d|%lf|%d|%d|%d|%d",
+                        &r.slotno, r.plate, &r.vehicletype,
+                        &r.minin, &r.minout, &r.billedhours,
+                        &r.charge, &r.parked,
+                        &r.date.day, &r.date.month, &r.date.year);
 
-        if (r.slotno >= 1 && r.slotno <= MAX_SLOTS &&
+        if (fields == 11 &&
+            r.slotno >= 1 && r.slotno <= MAX_SLOTS &&
             (r.vehicletype == 1 || r.vehicletype == 2) &&
             r.minin >= 0 &&
             (r.parked == 1 || (r.parked == 0 && r.minout >= r.minin)) &&
